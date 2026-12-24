@@ -1,0 +1,14 @@
+{
+  "version": "1.62",
+  "stock": "",
+  "blender": "",
+  "game": "",
+  "user_data": "",
+  "pix": "",
+  "extractor": "",
+  "conversion": "",
+  "work": "./work",
+  "temp": "./temp",
+  "logs": "./logs",
+  "output": "./output"
+}

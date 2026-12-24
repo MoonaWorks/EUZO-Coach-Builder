@@ -1,0 +1,16 @@
+# Local settings, extracted stock, and build products
+/config.json
+/stock/
+/work/
+/temp/
+/logs/
+/output/
+*.scs
+*.part
+*.bak
+*.log
+__pycache__/
+*.py[cod]
+/.venv/
+Thumbs.db
+Desktop.ini
