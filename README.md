@@ -118,8 +118,6 @@ Launch ETS2 and enable the MOD in the MOD Manager.
 
 This project is unofficial and is not affiliated with or endorsed by SCS Software or any real-world vehicle manufacturer.
 
-**Download: EUZO-Coach-Builder_0.1.0.zip**
-
 ---
 
 # 日本語
@@ -232,4 +230,3 @@ ETS2を起動し、MODマネージャーで有効にしてください。
 
 本プロジェクトは非公式であり、SCS Softwareおよび実在する車両メーカーとの提携・公認関係はありません。
 
-**ダウンロード：EUZO-Coach-Builder_0.1.0.zip**
