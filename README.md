@@ -1,5 +1,17 @@
 # EUZO Coach Builder 0.1.0
 
+## Video guide
+
+[Watch the video guide on YouTube](https://www.youtube.com/watch?v=oDQup0jVb2U)
+
+## 説明動画
+
+[YouTubeで説明動画を見る](https://www.youtube.com/watch?v=oDQup0jVb2U)
+
+
+- Public access and distribution may be suspended or discontinued without prior notice in the event of harassment, abuse, or other disruptive behavior.
+- 嫌がらせ、荒らし行為、その他の迷惑行為が確認された場合、予告なく公開・配布を停止または終了することがあります。
+
 Created by **MoonaWorks**
 
 An unofficial MOD creation kit for Euro Truck Simulator 2 (ETS2) 1.62 with Coaches DLC.
