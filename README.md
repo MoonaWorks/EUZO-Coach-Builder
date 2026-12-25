@@ -1,55 +1,224 @@
 # EUZO Coach Builder 0.1.0
 
-[日本語 README](README.ja.md)
+Created by **MoonaWorks**
 
-Build the **EUZO AERO ACE** mod offline on Windows using your own Euro Truck Simulator 2 (ETS2) 1.62 installation and Coaches DLC. The coach uses right-hand drive for right-hand traffic.
+An unofficial MOD creation kit for Euro Truck Simulator 2 (ETS2) 1.62 with Coaches DLC.
 
-EUZO AERO ACE is an unofficial AERO ACE–inspired mod based on the ETS2 MAN Coach. It approximates the exterior and retains the MAN Coach interior. SCS Software, MAN, and the real-world vehicle manufacturer do not endorse or partner on this project.
+## About
 
-## Project purpose and distribution
+- Creates an AERO ACE-inspired coach based on the original MAN Coach.
+- Not an exact reproduction of the real vehicle.
+- Retains the original MAN Coach interior.
+- Uses game data from your own ETS2 installation.
+- No original game archives or pre-built MODs are included.
 
-This is a MOD creation kit, not a distribution of a completed MOD. Python scripts extract and modify game files from the user’s own installation and convert the coach exterior into an AERO ACE-inspired design. No original SCS game archives, extracted vehicle assets or generated MOD are distributed with this kit. The EUZO name is used to distinguish this unofficial project from real-world manufacturers.
+## System requirements
 
-Personal use and modification are permitted. Redistribution of the kit, modified versions and generated MODs is prohibited. See [Terms of use and disclaimer](LICENSE.md) and [Rights notice](NOTICE.md).
+- Windows 64-bit
+- Windows PowerShell
+- Yu Gothic UI font
+- Euro Truck Simulator 2 1.62
+- Coaches DLC
+- Sufficient disk space (up to 24 GiB of temporary space for extraction, plus working and output space)
 
-**No support is provided. Only ETS2 1.62 is supported; there are no plans to support other versions.**
+## Required tools and download links
 
-Project credit: MoonaWorks.
+External tools are not included in this package. Download and prepare them separately.
 
-## Requirements
+| Tool | Required version | Download |
+|---|---|---|
+| Blender | 3.6.23 LTS | [Official download](https://www.blender.org/download/lts/3-6/) |
+| ConverterPIX | Windows x64 | [Download converter_pix.exe](https://github.com/mwl4/ConverterPIX/raw/master/bin/win_x64/converter_pix.exe) |
+| SCS Conversion Tools | 2.21 | [Official download](https://modding.scssoft.com/wiki/Documentation/Tools/Conversion_Tools) |
+| SCS Extractor | 1.55+ / 64-bit | [Official download](https://modding.scssoft.com/wiki/Documentation/Tools/Game_Archive_Extractor) |
 
-- 64-bit Windows, Windows PowerShell, and the Yu Gothic UI font.
-- ETS2 1.62 with **Coaches DLC** installed through Steam. The game folder must contain `base.scs`, `base_share.scs`, `base_vehicle.scs`, `def.scs`, and `dlc_bus.scs`.
-- **Blender 3.6.23**, including its bundled Python 3.10 and NumPy 1.23.5.
-- Windows x64 **ConverterPIX** and **SCS Conversion Tools 2.21**. For first-time stock extraction, also obtain **SCS Extractor** with support for the ETS2 1.62 archives.
-- Free disk space for extraction and build files. Extraction can require up to 24 GiB of free temporary space. Allow additional space for build files and the output.
+Select the specified versions.
 
-## Set up, build, and install
+The builder uses Python 3.10 and NumPy 1.23.5 bundled with Blender 3.6.23.
 
-1. Extract the ZIP into a writable local directory.
-2. Run `setup.bat`. Select detected installations and enter any missing paths. For manual setup, enter `M` on the first run, edit the new `config.json`, and run `setup.bat` again.
-3. Run `build.bat`. The mod is saved as `output/EUZO_AERO_ACE.scs`. If an existing file of the same name has different contents, it moves to `output/backup/`.
-4. Copy the SCS to the `mod` directory under your ETS2 user data folder. Enable the mod in the game's Mod Manager.
+## How to use
 
-New EUZO coaches have no front, rear, or side EUZO wordmark by default. In the accessory shop, each position offers an EUZO logo and a no-logo option. The separate windshield emblem (❖) remains available in the front badge slot.
+### Step 1 — Download and extract
 
-| Setting | Path |
-| --- | --- |
-| `game` | ETS2 installation folder containing the game archives |
-| `stock` | Dedicated folder outside the builder and game folders. The builder uses its `current` subfolder |
-| `blender` | Blender 3.6.23 `blender.exe` |
-| `pix` | `converter_pix.exe` |
-| `extractor` | `scs_extractor.exe`. May be empty when the stock cache is complete |
-| `conversion` | SCS Conversion Tools 2.21 root containing `base` and `bin` |
-| `user_data` | ETS2 profile folder for locating the manual installation destination |
+Download `EUZO-Coach-Builder_0.1.0.zip` from Assets below and extract it to a writable local folder.
 
-The BAT launchers accept single Windows backslashes in the path fields of `config.json`, for example `"stock": "D:\ets_Tools\stock"`. Forward slashes and standard JSON doubled backslashes also work. Keep the template values for `work`, `temp`, `logs`, and `output`.
+### Step 2 — Prepare the external tools
 
-## Troubleshooting
+- Install or extract Blender 3.6.23.
+- Download `converter_pix.exe`.
+- Extract SCS Conversion Tools 2.21.
+- Extract `scs_extractor.exe`.
 
-- If an archive is missing, check the game version, the Coaches DLC installation, and the `game` path.
-- If extraction fails, check the tool paths, tool versions, and free space. Use a fresh dedicated stock folder when changing the game data source.
-- Setup and build create a run log in the displayed `logs/run-*.log` path. On failure, check that log and any stage logs under work. Each build starts in a new working folder.
-- If an interrupted build leaves `work/.builder.lock`, check that the builder has stopped before deleting the lock file.
+### Step 3 — Setup
 
-See the [texture guide (Japanese)](TEXTURE_GUIDE.ja.md) for DDS paths, dimensions, and formats.
+Run `setup.bat`.
+
+Select the detected paths or enter the missing paths manually.
+
+| Setting | Required path |
+|---|---|
+| `game` | ETS2 installation folder containing the original SCS archives |
+| `stock` | Separate folder for extracted game data |
+| `blender` | Full path to `blender.exe` |
+| `pix` | Full path to `converter_pix.exe` |
+| `extractor` | Full path to `scs_extractor.exe` |
+| `conversion` | SCS Conversion Tools root folder containing `base` and `bin` |
+| `user_data` | ETS2 user data folder |
+
+The following original game archives are required:
+
+- `base.scs`
+- `base_share.scs`
+- `base_vehicle.scs`
+- `def.scs`
+- `dlc_bus.scs`
+
+For manual configuration, select `M` during initial setup, edit the generated `config.json`, and run `setup.bat` again.
+
+### Step 4 — Build
+
+Run `build.bat`.
+
+The builder extracts and processes the required game data and generates the MOD automatically.
+
+Output file:
+
+`output/EUZO_AERO_ACE.scs`
+
+### Step 5 — Install the MOD
+
+Copy `EUZO_AERO_ACE.scs` to your ETS2 `mod` folder.
+
+Launch ETS2 and enable the MOD in the MOD Manager.
+
+## Documentation
+
+- [English README](../../blob/main/README.md)
+- [Terms of use and disclaimer](../../blob/main/LICENSE.md)
+- [Rights notice](../../blob/main/NOTICE.md)
+
+## Terms and support
+
+- Personal use and modification for personal use are permitted.
+- Redistribution of the kit, modified versions and generated MODs is prohibited.
+- Provided AS IS, without warranty.
+- No support is provided.
+- No plans to support other ETS2 versions.
+
+This project is unofficial and is not affiliated with or endorsed by SCS Software or any real-world vehicle manufacturer.
+
+**Download: EUZO-Coach-Builder_0.1.0.zip**
+
+---
+
+# 日本語
+
+制作：**MoonaWorks**
+
+ETS2 1.62（Coaches DLC必須）向けの非公式MOD作成キットです。
+
+## 概要
+
+- 純正MAN CoachをベースとしたAERO ACE風の車両を生成します。
+- 実車の完全再現ではありません。
+- 内装は純正MAN Coachのままです。
+- 利用者自身のゲームデータを使用します。
+- 純正ゲームデータおよび生成済みMODは同梱していません。
+
+## 必要環境
+
+- Windows 64ビット
+- Windows PowerShell
+- Yu Gothic UIフォント
+- Euro Truck Simulator 2 1.62
+- Coaches DLC
+- 十分な空き容量（抽出用の一時領域に最大24 GiB、および作業・出力用の容量）
+
+## 必要な外部ツールとダウンロード先
+
+外部ツールは同梱していません。各自でダウンロードして用意してください。
+
+| ツール | 必要バージョン | ダウンロード先 |
+|---|---|---|
+| Blender | 3.6.23 LTS | [公式ダウンロード](https://www.blender.org/download/lts/3-6/) |
+| ConverterPIX | Windows x64 | [converter_pix.exeをダウンロード](https://github.com/mwl4/ConverterPIX/raw/master/bin/win_x64/converter_pix.exe) |
+| SCS Conversion Tools | 2.21 | [公式ダウンロード](https://modding.scssoft.com/wiki/Documentation/Tools/Conversion_Tools) |
+| SCS Extractor | 1.55以降対応・64ビット版 | [公式ダウンロード](https://modding.scssoft.com/wiki/Documentation/Tools/Game_Archive_Extractor) |
+
+指定されたバージョンを使用してください。
+
+Python 3.10およびNumPy 1.23.5は、Blender 3.6.23に同梱されているものを使用します。
+
+## 使用方法（HOW TO USE）
+
+### STEP 1 — ダウンロードと解凍
+
+下部のAssetsから `EUZO-Coach-Builder_0.1.0.zip` をダウンロードし、書き込み可能なローカルフォルダへ解凍します。
+
+### STEP 2 — 外部ツールの準備
+
+- Blender 3.6.23をインストール、または展開します。
+- `converter_pix.exe` をダウンロードします。
+- SCS Conversion Tools 2.21を展開します。
+- `scs_extractor.exe` を展開します。
+
+### STEP 3 — 初期設定
+
+`setup.bat` を実行します。
+
+自動検出されたパスを選択し、検出されなかった項目は手動で指定してください。
+
+| 設定項目 | 指定する場所 |
+|---|---|
+| `game` | 純正SCSファイルがあるETS2インストールフォルダ |
+| `stock` | 純正データ抽出用の専用フォルダ |
+| `blender` | `blender.exe` のフルパス |
+| `pix` | `converter_pix.exe` のフルパス |
+| `extractor` | `scs_extractor.exe` のフルパス |
+| `conversion` | `base` と `bin` を含むConversion Toolsのルートフォルダ |
+| `user_data` | ETS2ユーザーデータフォルダ |
+
+必要な純正SCSファイルは以下のとおりです。
+
+- `base.scs`
+- `base_share.scs`
+- `base_vehicle.scs`
+- `def.scs`
+- `dlc_bus.scs`
+
+手動設定する場合は、初回セットアップで `M` を選択し、生成された `config.json` を編集してから再度 `setup.bat` を実行してください。
+
+### STEP 4 — MODの生成
+
+`build.bat` を実行します。
+
+必要な純正データの抽出・加工・変換が行われ、MODが自動生成されます。
+
+生成先：
+
+`output/EUZO_AERO_ACE.scs`
+
+### STEP 5 — MODの導入
+
+生成された `EUZO_AERO_ACE.scs` をETS2の `mod` フォルダへコピーします。
+
+ETS2を起動し、MODマネージャーで有効にしてください。
+
+## 関連ドキュメント
+
+- [日本語README](../../blob/main/README.ja.md)
+- [利用条件・免責事項](../../blob/main/LICENSE.ja.md)
+- [権利関係の通知](../../blob/main/NOTICE.ja.md)
+- [テクスチャ変更ガイド](../../blob/main/TEXTURE_GUIDE.ja.md)
+
+## 利用条件・サポート
+
+- 個人利用および個人利用のための改変は許可します。
+- キット・改変版・生成されたMODの再配布は禁止します。
+- 本プログラムは無保証で提供します。
+- サポートは一切行いません。
+- ETS2 1.62以外への対応予定はありません。
+
+本プロジェクトは非公式であり、SCS Softwareおよび実在する車両メーカーとの提携・公認関係はありません。
+
+**ダウンロード：EUZO-Coach-Builder_0.1.0.zip**

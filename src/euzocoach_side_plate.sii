@@ -1,0 +1,38 @@
+SiiNunit
+{
+flare_vehicle : flare.vehicle.euzo_side
+{
+    dir_type: wide
+    light_type: parking
+    type: spot
+    setup: candela_hue_saturation
+    diffuse_color: (40, 0, 0)
+    specular_color: (15, 0, 0)
+    range: 4.5
+    forward_distance: false
+    inner_angle: 15
+    outer_angle: 90
+    fade_distance: 20
+    fade_span: 20
+    model: "/model/flare/vehicle_white.pmd"
+    default_scale: 0.405
+    scale_factor: 2
+    state_change_duration: 0.083
+}
+flare_vehicle : flare.vehicle.euzo_plate
+{
+    dir_type: wide
+    light_type: parking
+    type: spot
+    setup: candela_hue_saturation
+    diffuse_color: (8, 0, 0)
+    specular_color: (4, 0, 0)
+    range: 0.65
+    forward_distance: false
+    inner_angle: 65
+    outer_angle: 125
+    fade_distance: 10
+    fade_span: 10
+    state_change_duration: 0.083
+}
+}

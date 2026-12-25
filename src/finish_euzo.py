@@ -11,6 +11,7 @@ from door_interior import CLIPS, recover
 from euzo_textures import render_badge, render_plates
 import build_paint_geometry,finish_exterior,tempfile
 from finalize_euzo import SOURCE_ID, apply
+from approved_adjustments import apply as apply_approved_adjustments
 
 HERE = Path(__file__).resolve().parent
 VEHICLE = Path('vehicle/bus') / SOURCE_ID
@@ -63,6 +64,7 @@ def run(source, stock, mounts, blender, scratch, early):
     }
     destination = scratch / 'euzocoach'
     apply(source, textures, destination, stock, overrides)
+    apply_approved_adjustments(destination)
     verify_references(destination, stock, mounts)
     for path in destination.rglob('*'):
         if path.suffix.lower() in ('.sii', '.sui', '.mat', '.pmd', '.tobj', '.soundref'):

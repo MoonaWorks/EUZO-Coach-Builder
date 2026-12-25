@@ -59,10 +59,19 @@ def mount(c,d):
  for k in ['base.scs','base_share.scs','base_vehicle.scs','dlc_bus.scs']:args+=['-b',c['game']/k]
  required=load(S/'reference_files.json')
  for k in required:
-  if not (d/k).is_file():tool([*args,'-extract_f','/'+k,'-e',d],stage='Extracting build references',target=k)
+  mount_reference(d,args,k)
  mount_complete(d,args)
  for key in required:
   require((d/key).is_file(), 'Missing extracted reference: '+key)
+def mount_reference(d,args,key):
+ if (d/key).is_file():return
+ white_flare_texture='model/flare/vehicle_flares_difopa'
+ if key in (white_flare_texture+'.dds',white_flare_texture+'.tobj'):
+  # HashFS stores this texture inside its TOBJ entry.
+  operation=('-t','/'+white_flare_texture+'.tobj')
+ else:
+  operation=('-extract_f','/'+key)
+ tool([*args,*operation,'-e',d],stage='Extracting build references',target=key)
 def mount_complete(d,args):
  k='material/environment/interior_reflection_blurry2.dds'
  if not (d/k).exists():
